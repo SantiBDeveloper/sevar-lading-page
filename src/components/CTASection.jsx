@@ -1,32 +1,24 @@
-import { motion } from "framer-motion";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { Mail, MessageCircle, Sparkles } from "lucide-react";
+import ContactForm from "./ContactForm";
+import { buildWhatsappUrl, site } from "../config/site";
 
-export default function CTASection() {
-  // WhatsApp config
-  const phone = "573019421567";
+const glowStart = "radial-gradient(circle at 20% 20%, rgba(139,92,246,0.3) 0%, transparent 50%)";
+const glowEnd = "radial-gradient(circle at 80% 80%, rgba(139,92,246,0.3) 0%, transparent 50%)";
 
-  const message =
-    "Hola, vengo de tu página web y me gustaría agendar una conversación para conocer más sobre tus servicios y cómo podrían ayudar a mi proyecto.";
-
-  const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(
-    message
-  )}`;
+export default function CTASection({ service, onServiceChange }) {
+  const reduceMotion = useReducedMotion();
 
   return (
     <section
       id="contacto"
-      className="py-32 px-4 relative overflow-hidden bg-gradient-to-r from-purple-900 via-violet-900 to-purple-900"
+      className="py-24 md:py-32 px-4 relative overflow-hidden bg-gradient-to-r from-purple-900 via-violet-900 to-purple-900"
     >
       {/* Animated radial glow */}
       <motion.div
         className="absolute inset-0"
-        animate={{
-          background: [
-            "radial-gradient(circle at 20% 20%, rgba(139,92,246,0.3) 0%, transparent 50%)",
-            "radial-gradient(circle at 80% 80%, rgba(139,92,246,0.3) 0%, transparent 50%)",
-            "radial-gradient(circle at 20% 20%, rgba(139,92,246,0.3) 0%, transparent 50%)",
-          ],
-        }}
+        style={{ background: glowStart }}
+        animate={reduceMotion ? undefined : { background: [glowStart, glowEnd, glowStart] }}
         transition={{
           duration: 10,
           repeat: Infinity,
@@ -34,57 +26,71 @@ export default function CTASection() {
         }}
       />
 
-      {/* Center glow */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <div className="w-[600px] h-[600px] bg-purple-500/20 rounded-full blur-3xl" />
-      </div>
+      {/* Corner accents */}
+      <div className="absolute top-0 left-0 w-40 h-40 bg-gradient-to-br from-purple-400/20 to-transparent rounded-br-full" />
+      <div className="absolute bottom-0 right-0 w-40 h-40 bg-gradient-to-tl from-purple-400/20 to-transparent rounded-tl-full" />
 
-      <div className="container mx-auto text-center relative z-10 max-w-5xl">
+      <div className="container mx-auto relative z-10 max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
+          className="px-2 text-center lg:text-left"
         >
-          <div className="flex items-center justify-center gap-2 mb-6">
-            <Sparkles className="w-5 h-5 text-purple-300" />
-            <span className="text-purple-300 text-sm uppercase tracking-widest">
+          <div className="flex items-center justify-center lg:justify-start gap-2 mb-6">
+            <Sparkles className="w-5 h-5 text-purple-300" aria-hidden="true" />
+            <span className="text-purple-200 text-sm uppercase tracking-widest">
               Comencemos Hoy
             </span>
           </div>
 
-          <h2 className="text-5xl md:text-6xl lg:text-7xl text-white mb-6 leading-tight">
-            Construyamos tu próximo{" "}
-            <span className="bg-gradient-to-r from-purple-300 to-violet-300 bg-clip-text text-transparent">
-              proyecto digital
+          <h2 className="text-4xl md:text-6xl text-white mb-6 leading-tight">
+            Hablemos de{" "}
+            <span className="whitespace-nowrap bg-gradient-to-r from-purple-300 to-violet-300 bg-clip-text text-transparent">
+              tu negocio
             </span>
           </h2>
 
-          <p className="text-xl text-purple-200 mb-12 max-w-2xl mx-auto">
-            Agenda una consultoría gratuita y transforma tu visión en una solución tecnológica real.
+          <p className="text-lg md:text-xl text-purple-100 mb-10 max-w-xl mx-auto lg:mx-0">
+            Agenda una asesoría gratuita y cuéntanos qué quieres mejorar. Analizaremos
+            tu caso y te propondremos un camino.
           </p>
 
-          {/*  Botón WhatsApp con framer-motion */}
-          <motion.a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="inline-flex items-center gap-2 bg-white text-purple-900 hover:bg-gray-100 shadow-2xl shadow-purple-500/50 hover:shadow-purple-500/70 text-lg px-10 py-5 rounded-xl transition-all duration-300"
-          >
-            Comenzar ahora
-            <ArrowRight size={20} />
-          </motion.a>
+          <div className="flex flex-col items-center lg:items-start gap-4">
+            <motion.a
+              href={buildWhatsappUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="inline-flex items-center gap-3 bg-white text-purple-900 hover:bg-gray-100 text-lg px-8 py-4 rounded-xl transition-colors duration-300"
+            >
+              <MessageCircle size={20} aria-hidden="true" />
+              Escribir por WhatsApp
+            </motion.a>
+            <a
+              href={`mailto:${site.email}`}
+              className="inline-flex items-center gap-3 py-2 text-purple-100 hover:text-white transition-colors duration-300 break-all"
+            >
+              <Mail size={18} className="shrink-0" aria-hidden="true" />
+              {site.email}
+            </a>
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.15 }}
+          viewport={{ once: true }}
+        >
+          <ContactForm service={service} onServiceChange={onServiceChange} />
         </motion.div>
       </div>
 
       {/* Bottom line */}
       <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-purple-400 to-transparent" />
-
-      {/* Corner accents */}
-      <div className="absolute top-0 left-0 w-40 h-40 bg-gradient-to-br from-purple-400/20 to-transparent rounded-br-full" />
-      <div className="absolute bottom-0 right-0 w-40 h-40 bg-gradient-to-tl from-purple-400/20 to-transparent rounded-tl-full" />
     </section>
   );
 }

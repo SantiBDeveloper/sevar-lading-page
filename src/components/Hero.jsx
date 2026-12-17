@@ -2,6 +2,12 @@ import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, ChevronRight, TrendingUp } from "lucide-react";
 
+const capabilities = [
+  { label: "Software", value: "A tu medida", top: "12%", left: "5%", delay: 0 },
+  { label: "Inteligencia artificial", value: "Agentes y asistentes", top: "70%", right: "5%", delay: 0.5 },
+  { label: "Automatización", value: "Procesos conectados", top: "30%", right: "-4%", delay: 1 },
+];
+
 // Particle canvas hook
 function useParticleCanvas(canvasRef) {
   useEffect(() => {
@@ -10,7 +16,8 @@ function useParticleCanvas(canvasRef) {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let animId;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let animId = null;
     let W = canvas.offsetWidth;
     let H = canvas.offsetHeight;
     canvas.width = W;
@@ -18,8 +25,6 @@ function useParticleCanvas(canvasRef) {
 
     const NUM_PARTICLES = 55;
     const COLORS = ["rgba(167,139,250,", "rgba(192,132,252,", "rgba(124,58,237,", "rgba(168,85,247,"];
-
-   
 
     const particles = Array.from({ length: NUM_PARTICLES }, () => ({
       x: Math.random() * W,
@@ -71,21 +76,34 @@ function useParticleCanvas(canvasRef) {
         ctx.fill();
       }
 
-      animId = requestAnimationFrame(draw);
+      animId = reduceMotion ? null : requestAnimationFrame(draw);
     }
 
     draw();
+
+    // Pause the loop while the hero is off-screen
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && animId === null && !reduceMotion) {
+        draw();
+      } else if (!entry.isIntersecting && animId !== null) {
+        cancelAnimationFrame(animId);
+        animId = null;
+      }
+    });
+    observer.observe(canvas);
 
     const handleResize = () => {
       W = canvas.offsetWidth;
       H = canvas.offsetHeight;
       canvas.width = W;
       canvas.height = H;
+      if (reduceMotion) draw();
     };
     window.addEventListener("resize", handleResize);
 
     return () => {
       cancelAnimationFrame(animId);
+      observer.disconnect();
       window.removeEventListener("resize", handleResize);
     };
   }, [canvasRef]);
@@ -99,7 +117,7 @@ export default function Hero() {
     <section
       id="inicio"
       className="relative min-h-screen flex items-center overflow-hidden"
-      style={{ backgroundColor: "#0B0B0F" }}
+      style={{ backgroundColor: "#080611" }}
     >
       {/* ── Deep Background Gradient ── */}
       <div
@@ -108,7 +126,7 @@ export default function Hero() {
           background:
             "radial-gradient(ellipse 80% 60% at 65% 50%, rgba(124,58,237,0.18) 0%, rgba(168,85,247,0.08) 40%, transparent 70%), " +
             "radial-gradient(ellipse 50% 80% at 100% 50%, rgba(107,33,168,0.12) 0%, transparent 60%), " +
-            "linear-gradient(135deg, #0B0B0F 0%, #0f0b1a 50%, #0B0B0F 100%)",
+            "linear-gradient(135deg, #080611 0%, #0F0B1A 50%, #080611 100%)",
         }}
       />
 
@@ -147,6 +165,7 @@ export default function Hero() {
       {/* ── Particle canvas ── */}
       <canvas
         ref={canvasRef}
+        aria-hidden="true"
         className="absolute inset-0 w-full h-full pointer-events-none"
         style={{ opacity: 0.9 }}
       />
@@ -163,10 +182,10 @@ export default function Hero() {
       {/* ── Main Content ── */}
       <div className="relative z-10 w-full min-h-screen flex items-center">
         <div className="container mx-auto px-6 md:px-12 lg:px-20 xl:px-24">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-0 items-center min-h-screen lg:min-h-0 py-32 lg:py-0">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-0 items-center min-h-screen lg:min-h-0 py-32 lg:py-28">
 
             {/* ── LEFT: Text column ── */}
-            <div className="flex flex-col justify-center lg:pr-12 xl:pr-20">
+            <div className="flex flex-col justify-center lg:pr-8">
 
               {/* Eyebrow label */}
               <motion.div
@@ -176,76 +195,76 @@ export default function Hero() {
                 className="mb-8 inline-flex items-center gap-2"
               >
                 <div
-                  className="flex items-center gap-2 px-4 py-1.5 rounded-full"
+                  className="flex items-center gap-2.5 px-4 py-1.5 rounded-2xl sm:rounded-full"
                   style={{
                     background: "rgba(124,58,237,0.12)",
                     border: "1px solid rgba(139,92,246,0.35)",
                   }}
                 >
                   <div
-                    className="w-1.5 h-1.5 rounded-full animate-pulse"
+                    className="w-1.5 h-1.5 shrink-0 rounded-full animate-pulse"
                     style={{ background: "#A78BFA" }}
                   />
                   <span
-                    className="text-sm font-medium tracking-widest uppercase"
-                    style={{ color: "#C084FC", letterSpacing: "0.12em" }}
+                    className="text-xs lg:text-[11px] xl:text-xs font-medium uppercase tracking-wider lg:tracking-normal xl:tracking-wider lg:whitespace-nowrap"
+                    style={{ color: "#C084FC" }}
                   >
-                    Agencia Digital Premium
+                    Software · Automatización · Inteligencia artificial
                   </span>
                 </div>
               </motion.div>
 
               {/* Headline */}
-              <motion.div
+              <motion.h1
                 initial={{ opacity: 0, y: 40 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.9, delay: 0.35 }}
                 className="mb-8 space-y-1"
               >
-                <div
-                  className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl text-white"
-                  style={{ fontWeight: 200, letterSpacing: "0.06em", opacity: 0.85, lineHeight: "1.5" }}
+                <span
+                  className="block text-3xl md:text-4xl xl:text-5xl text-brand-light"
+                  style={{ fontWeight: 200, letterSpacing: "0.04em", opacity: 0.85, lineHeight: "1.5" }}
                 >
-                  Construimos el
-                </div>
+                  Tecnología que{" "}
+                </span>
 
-                <div
-                  className="text-5xl md:text-6xl  "
-                  style={{ fontWeight: 800, letterSpacing: "-0.02em", lineHeight: "1.05" }}
+                <span
+                  className="block text-6xl md:text-7xl xl:text-8xl"
+                  style={{ fontWeight: 800, letterSpacing: "-0.02em", lineHeight: "1.15" }}
                 >
                   <span
                     style={{
-                      background: "linear-gradient(125deg, #C084FC 0%, #A855F7 35%, #7C3AED 70%, #8B5CF6 100%)",
+                      background: "linear-gradient(125deg, #C084FC 0%, #A855F7 45%, #7C3AED 100%)",
                       WebkitBackgroundClip: "text",
                       WebkitTextFillColor: "transparent",
                       backgroundClip: "text",
-                      filter: "drop-shadow(0 0 28px rgba(168,85,247,0.35)) drop-shadow(0 0 8px rgba(124,58,237,0.2))",
+                      filter: "drop-shadow(0 0 28px rgba(168,85,247,0.35))",
                       display: "inline-block",
                     }}
                   >
-                    FUTURO DIGITAL
-                  </span>
-                </div>
+                    impulsa
+                  </span>{" "}
+                </span>
 
-                <div
-                  className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl text-white"
-                  style={{ fontWeight: 700, letterSpacing: "0.02em", lineHeight: "1.35" }}
+                <span
+                  className="block text-4xl lg:text-5xl xl:text-6xl text-brand-light"
+                  style={{ fontWeight: 700, lineHeight: "1.35" }}
                 >
-                  de tu negocio
-                </div>
-              </motion.div>
+                  tu negocio.
+                </span>
+              </motion.h1>
 
               {/* Subtitle */}
               <motion.p
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.6 }}
-                className="mb-12 max-w-lg"
+                className="mb-10 max-w-lg"
                 style={{ color: "#BDBDBD", lineHeight: "1.85", fontSize: "1.1rem" }}
               >
-                Creamos soluciones tecnológicas que generan{" "}
-                <span style={{ color: "#D8B4FE" }}>crecimiento real</span> y{" "}
-                <span style={{ color: "#D8B4FE" }}>resultados medibles</span>.
+                Desarrollamos soluciones tecnológicas que transforman empresas, automatizan
+                procesos y convierten los desafíos de tu negocio en oportunidades de
+                crecimiento.
               </motion.p>
 
               {/* CTA Buttons */}
@@ -253,7 +272,7 @@ export default function Hero() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.8 }}
-                className="flex flex-col sm:flex-row gap-4"
+                className="flex flex-col sm:flex-row sm:flex-wrap gap-4"
               >
                 {/* Primary Button → #contacto */}
                 <motion.a
@@ -264,19 +283,19 @@ export default function Hero() {
                       "0 12px 40px rgba(124,58,237,0.55), 0 0 60px rgba(168,85,247,0.25)",
                   }}
                   whileTap={{ scale: 0.97 }}
-                  className="group flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl text-white transition-all duration-300"
+                  className="group flex items-center justify-center gap-2.5 px-5 py-4 rounded-xl whitespace-nowrap text-white transition-all duration-300"
                   style={{
                     background:
                       "linear-gradient(135deg, #8B5CF6 0%, #7C3AED 50%, #6B21A8 100%)",
                     boxShadow:
                       "0 8px 30px rgba(124,58,237,0.4), 0 0 40px rgba(124,58,237,0.15)",
-                    fontSize: "1rem",
+                    fontSize: "0.95rem",
                     fontWeight: 600,
                     letterSpacing: "0.01em",
                     border: "1px solid rgba(167,139,250,0.3)",
                   }}
                 >
-                  Solicitar asesoría gratuita
+                  Solicitar diagnóstico gratuito
                   <motion.span
                     className="inline-flex"
                     animate={{ x: [0, 3, 0] }}
@@ -286,26 +305,26 @@ export default function Hero() {
                   </motion.span>
                 </motion.a>
 
-                {/* Secondary Button → #proyectos */}
+                {/* Secondary Button → #servicios */}
                 <motion.a
-                  href="#proyectos"
+                  href="#servicios"
                   whileHover={{
                     scale: 1.04,
                     backgroundColor: "rgba(255,255,255,0.06)",
                     boxShadow: "0 4px 20px rgba(255,255,255,0.06)",
                   }}
                   whileTap={{ scale: 0.97 }}
-                  className="group flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-white transition-all duration-300"
+                  className="group flex items-center justify-center gap-2 px-5 py-4 rounded-xl whitespace-nowrap text-white transition-all duration-300"
                   style={{
                     background: "transparent",
                     border: "1px solid rgba(255,255,255,0.2)",
-                    fontSize: "1rem",
+                    fontSize: "0.95rem",
                     fontWeight: 500,
                     letterSpacing: "0.01em",
                     backdropFilter: "blur(8px)",
                   }}
                 >
-                  Ver proyectos
+                  Explorar soluciones
                   <ChevronRight
                     className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
                     style={{ opacity: 0.7 }}
@@ -340,16 +359,16 @@ export default function Hero() {
                 {/* Text */}
                 <p
                   style={{
-                    color: "#6B7280",
+                    color: "#9CA3AF",
                     fontSize: "0.78rem",
                     letterSpacing: "0.05em",
                     fontWeight: 400,
                     lineHeight: "1.4",
                   }}
                 >
-                  Tecnología estratégica orientada a{" "}
+                  Soluciones para{" "}
                   <span style={{ color: "#C4B5FD", fontWeight: 500 }}>
-                    resultados reales
+                    empresas de todos los sectores
                   </span>
                 </p>
 
@@ -502,13 +521,9 @@ export default function Hero() {
               </div>
 
               {/* Floating tech cards */}
-              {[
-                { label: "Velocidad", value: "99/100", top: "12%", left: "5%", delay: 0 },
-                { label: "Rendimiento", value: "+240%", top: "70%", right: "5%", delay: 0.5 },
-                { label: "Uptime", value: "99.9%", top: "35%", right: "2%", delay: 1 },
-              ].map((card, i) => (
+              {capabilities.map((card) => (
                 <motion.div
-                  key={i}
+                  key={card.label}
                   className="absolute px-4 py-2.5 rounded-xl"
                   style={{
                     top: card.top,
@@ -532,14 +547,14 @@ export default function Hero() {
                     },
                   }}
                 >
-                  <p style={{ color: "#888", fontSize: "0.7rem", marginBottom: "2px", letterSpacing: "0.08em" }}>
+                  <p style={{ color: "#A1A1AA", fontSize: "0.7rem", marginBottom: "2px", letterSpacing: "0.08em" }}>
                     {card.label}
                   </p>
                   <p
                     style={{
                       fontSize: "1.1rem",
                       fontWeight: 700,
-                      background: "linear-gradient(90deg, #C084FC, #8B5CF6)",
+                      background: "linear-gradient(90deg, #C084FC, #A78BFA)",
                       WebkitBackgroundClip: "text",
                       WebkitTextFillColor: "transparent",
                       backgroundClip: "text",
@@ -580,12 +595,13 @@ export default function Hero() {
 
       {/* ── Scroll indicator ── */}
       <motion.div
+        aria-hidden="true"
         className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.6, duration: 0.8 }}
       >
-        <span style={{ color: "#555", fontSize: "0.7rem", letterSpacing: "0.15em", textTransform: "uppercase" }}>
+        <span style={{ color: "#9CA3AF", fontSize: "0.7rem", letterSpacing: "0.15em", textTransform: "uppercase" }}>
           Scroll
         </span>
         <motion.div

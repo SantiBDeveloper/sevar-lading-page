@@ -1,16 +1,32 @@
-# React + Vite
+# Sevar Digital website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Corporate landing page built with React, Vite, Tailwind CSS and framer-motion.
 
-Currently, two official plugins are available:
+## Commands
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Local development server |
+| `npm run lint` | ESLint |
+| `npm run build` | Production build in `dist/` |
+| `npm run preview` | Serve the production build |
 
-## React Compiler
+## Where to change things
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| What | File |
+|---|---|
+| Email, WhatsApp, social networks | `src/config/site.js` |
+| Services, industries, process, about | `src/data/` |
+| Portfolio and planned demos | `src/data/projects.js` |
+| Page metadata | `index.html` |
+| Brand reference | `docs/brand/BRAND.md` |
 
-## Expanding the ESLint configuration
+Do not add prices, client names or metrics without confirmation from the business.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Contact form
+
+By default the form opens WhatsApp with the message prefilled. To send leads to a
+CRM or an AI agent, set `VITE_LEADS_ENDPOINT` at build time to a URL that accepts a
+JSON `POST`. The payload is defined in `src/services/leads.js`.
+
+The variable is public in the browser bundle. Keep credentials on the server.

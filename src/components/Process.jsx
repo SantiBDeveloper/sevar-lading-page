@@ -1,59 +1,32 @@
 import { motion } from "framer-motion";
-import { Cpu, Layers, Code2, Sparkles } from "lucide-react";
+import { processSteps } from "../data/process";
 
-const reasons = [
-  {
-    icon: Sparkles,
-    title: "Soluciones 100% personalizadas",
-    description:
-      "Cada proyecto es único y diseñado específicamente para tus necesidades.",
-    position: "left",
-  },
-  {
-    icon: Layers,
-    title: "Arquitectura escalable",
-    description:
-      "Construimos sistemas que crecen junto con tu negocio sin limitaciones.",
-    position: "right",
-  },
-  {
-    icon: Code2,
-    title: "Código limpio y optimizado",
-    description:
-      "Seguimos las mejores prácticas para garantizar rendimiento y mantenibilidad.",
-    position: "left",
-  },
-  {
-    icon: Cpu,
-    title: "Diseño moderno y estratégico",
-    description:
-      "Interfaces que combinan estética con funcionalidad y conversión.",
-    position: "right",
-  },
-];
+// Generated once per page load so renders stay pure
+const particles = Array.from({ length: 20 }, () => ({
+  left: `${Math.random() * 100}%`,
+  top: `${Math.random() * 100}%`,
+  duration: 3 + Math.random() * 3,
+}));
 
-export default function WhyChooseUs() {
+export default function Process() {
   return (
     <section
-      id="por-que-sevar"
-      className="py-32 px-4 bg-black relative overflow-hidden"
+      id="proceso"
+      className="pt-16 pb-20 px-4 bg-brand-bg relative overflow-hidden"
     >
       {/* Floating particles */}
-      <div className="absolute inset-0 pointer-events-none">
-        {[...Array(20)].map((_, i) => (
+      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+        {particles.map((particle, i) => (
           <motion.div
             key={i}
             className="absolute w-1 h-1 bg-purple-500/30 rounded-full"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-            }}
+            style={{ left: particle.left, top: particle.top }}
             animate={{
               y: [0, -25, 0],
               opacity: [0.2, 0.6, 0.2],
             }}
             transition={{
-              duration: 3 + Math.random() * 3,
+              duration: particle.duration,
               repeat: Infinity,
               ease: "easeInOut",
             }}
@@ -69,17 +42,17 @@ export default function WhyChooseUs() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="text-center mb-24"
+          className="text-center mb-20 md:mb-24"
         >
-          <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">
-            ¿Por qué elegir{" "}
+          <h2 className="text-3xl md:text-5xl font-bold text-brand-light mb-6">
+            Nuestra forma de{" "}
             <span className="bg-gradient-to-r from-purple-400 to-violet-400 bg-clip-text text-transparent">
-              Sevar?
+              trabajar
             </span>
           </h2>
 
           <p className="text-lg md:text-xl text-gray-400 max-w-3xl mx-auto">
-            Nos enfocamos en excelencia técnica y resultados medibles.
+            Un proceso claro, desde la primera conversación hasta la mejora continua.
           </p>
         </motion.div>
 
@@ -89,13 +62,14 @@ export default function WhyChooseUs() {
           {/* Vertical line */}
           <div className="absolute left-1/2 top-0 bottom-0 w-[2px] -translate-x-1/2 bg-gradient-to-b from-transparent via-purple-500 to-transparent shadow-[0_0_20px_rgba(139,92,246,0.5)]" />
 
-          <div className="space-y-28 md:space-y-32">
-            {reasons.map((reason, index) => {
-              const Icon = reason.icon;
+          <ol className="space-y-16 md:space-y-12">
+            {processSteps.map((step, index) => {
+              const Icon = step.icon;
+              const isLeft = index % 2 === 0;
 
               return (
-                <motion.div
-                  key={index}
+                <motion.li
+                  key={step.title}
                   initial={{ opacity: 0 }}
                   whileInView={{ opacity: 1 }}
                   transition={{ duration: 0.8, delay: index * 0.2 }}
@@ -105,7 +79,7 @@ export default function WhyChooseUs() {
                   {/* Node */}
                   <div className="absolute left-1/2 -translate-x-1/2 z-10">
                     <motion.div
-                      className="relative w-16 h-16 md:w-20 md:h-20 rounded-full flex items-center justify-center bg-[#0B0B12] border border-purple-500/60 shadow-[0_0_25px_rgba(139,92,246,0.3)]"
+                      className="relative w-16 h-16 md:w-20 md:h-20 rounded-full flex items-center justify-center bg-brand-surface border border-purple-500/60 shadow-[0_0_25px_rgba(139,92,246,0.3)]"
                       whileHover={{
                         scale: 1.1,
                         boxShadow:
@@ -125,48 +99,40 @@ export default function WhyChooseUs() {
                         }}
                       />
 
-                      <Icon className="w-6 h-6 md:w-8 md:h-8 text-purple-400 relative z-10" />
+                      <Icon className="w-6 h-6 md:w-8 md:h-8 text-brand-secondary relative z-10" aria-hidden="true" />
                     </motion.div>
                   </div>
 
                   {/* Content */}
                   <motion.div
-                    initial={{
-                      opacity: 0,
-                      x: reason.position === "left" ? 40 : -40,
-                    }}
-                    whileInView={{
-                      opacity: 1,
-                      x: 0,
-                    }}
+                    initial={{ opacity: 0, x: isLeft ? 40 : -40 }}
+                    whileInView={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.7 }}
                     viewport={{ once: true }}
                     className={`
                       relative
-                      pt-20 md:pt-24
+                      pt-20 md:pt-3 pb-4 md:pb-16
                       text-center
-                      bg-black md:bg-transparent
-                      px-6 py-6 md:p-0
-                      rounded-xl md:rounded-none
-                      ${reason.position === "left" 
-                        ? "md:text-right md:mr-auto md:pr-24" 
+                      bg-brand-bg md:bg-transparent
+                      ${isLeft
+                        ? "md:text-right md:mr-auto md:pr-24"
                         : "md:text-left md:ml-auto md:pl-24"}
                       w-[95%] md:w-1/2
                       mx-auto md:mx-0
                     `}
                   >
-                    <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
-                      {reason.title}
+                    <h3 className="text-2xl md:text-3xl font-bold text-brand-light mb-3">
+                      <span className="text-brand-secondary">{index + 1}.</span> {step.title}
                     </h3>
 
                     <p className="text-base md:text-lg text-gray-400 leading-relaxed">
-                      {reason.description}
+                      {step.description}
                     </p>
                   </motion.div>
-                </motion.div>
+                </motion.li>
               );
             })}
-          </div>
+          </ol>
         </div>
       </div>
     </section>

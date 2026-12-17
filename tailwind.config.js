@@ -5,7 +5,17 @@ export default {
     "./src/**/*.{js,jsx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        brand: {
+          bg: "#080611",
+          surface: "#0F0B1A",
+          primary: "#7C3AED",
+          secondary: "#C084FC",
+          light: "#F8FAFC",
+        },
+      },
+    },
   },
   plugins: [],
 }

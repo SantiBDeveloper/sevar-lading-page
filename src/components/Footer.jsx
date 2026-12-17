@@ -1,31 +1,32 @@
-import {
-  Facebook,
-  Twitter,
-  Instagram,
-  Linkedin,
-  Mail,
-  MapPin,
-  Phone,
-} from "lucide-react";
-import logo from "../assets/diamond.png";
+import { Facebook, Instagram, Linkedin, Mail, Music2, Phone, Youtube } from "lucide-react";
+import logo from "../assets/brand/logo-symbol.webp";
+import { buildWhatsappUrl, site } from "../config/site";
+import { services } from "../data/services";
+
+const companyLinks = [
+  { label: "Industrias", href: "#industrias" },
+  { label: "Proyectos", href: "#proyectos" },
+  { label: "Proceso", href: "#proceso" },
+  { label: "Nosotros", href: "#nosotros" },
+  { label: "Por qué Sevar", href: "#por-que-sevar" },
+  { label: "Contacto", href: "#contacto" },
+];
+
+const socialNetworks = [
+  { id: "instagram", label: "Instagram", icon: Instagram },
+  { id: "facebook", label: "Facebook", icon: Facebook },
+  { id: "linkedin", label: "LinkedIn", icon: Linkedin },
+  { id: "tiktok", label: "TikTok", icon: Music2 },
+  { id: "youtube", label: "YouTube", icon: Youtube },
+];
+
+const linkClass = "text-gray-400 hover:text-brand-secondary transition";
 
 export default function Footer() {
-  const servicesLinks = [
-    { label: "Páginas Web Profesionales", href: "#servicios" },
-    { label: "Aplicaciones Web Personalizadas", href: "#servicios" },
-    { label: "Hosting y Gestión de Infraestructura", href: "#servicios" },
-    { label: "Diseño UX/UI Estratégico", href: "#servicios" },
-  ];
-
-  const companyLinks = [
-    { label: "Proyectos", href: "#proyectos" },
-    { label: "Por qué Sevar", href: "#por-que-sevar" },
-    { label: "Contactos", href: "#contacto" }
-  ];
-
+  const activeNetworks = socialNetworks.filter(({ id }) => site.social[id]);
 
   return (
-    <footer className="relative bg-black overflow-hidden">
+    <footer className="relative bg-brand-bg overflow-hidden">
 
       {/* Glow background */}
       <div className="absolute inset-0 pointer-events-none">
@@ -43,32 +44,46 @@ export default function Footer() {
 
           {/* Brand */}
           <div className="space-y-6">
-            <a href="#inicio" className="flex items-center gap-3">
-              <img src={logo} alt="Sevar Digital" className="h-10" />
-              <span className="text-white text-xl font-semibold">
-                sevar.digital
+            <a href="#inicio" className="inline-flex items-center gap-3">
+              <img src={logo} alt="" width="320" height="280" className="h-9 w-auto" />
+              <span className="text-brand-light text-xl font-semibold">
+                {site.name}
               </span>
             </a>
 
             <p className="text-gray-400 leading-relaxed max-w-xs">
-              Creamos experiencias digitales que impulsan el crecimiento
-              tecnológico de tu negocio.
+              {site.slogan}
             </p>
+
+            {activeNetworks.length > 0 && (
+              <ul className="flex gap-4">
+                {activeNetworks.map((network) => (
+                  <li key={network.id}>
+                    <a
+                      href={site.social[network.id]}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={network.label}
+                      className={linkClass}
+                    >
+                      <network.icon size={20} aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
 
           {/* Services */}
           <div>
-            <h4 className="text-white text-lg font-semibold mb-6">
+            <h2 className="text-brand-light text-lg font-semibold mb-6">
               Servicios
-            </h4>
+            </h2>
             <ul className="space-y-3">
-              {servicesLinks.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-gray-400 hover:text-purple-400 transition"
-                  >
-                    {link.label}
+              {services.map(({ id, title }) => (
+                <li key={id}>
+                  <a href={`#servicio-${id}`} className={linkClass}>
+                    {title}
                   </a>
                 </li>
               ))}
@@ -77,16 +92,13 @@ export default function Footer() {
 
           {/* Company */}
           <div>
-            <h4 className="text-white text-lg font-semibold mb-6">
+            <h2 className="text-brand-light text-lg font-semibold mb-6">
               Empresa
-            </h4>
+            </h2>
             <ul className="space-y-3">
               {companyLinks.map((link) => (
                 <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-gray-400 hover:text-purple-400 transition"
-                  >
+                  <a href={link.href} className={linkClass}>
                     {link.label}
                   </a>
                 </li>
@@ -96,42 +108,40 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="text-white text-lg font-semibold mb-6">
+            <h2 className="text-brand-light text-lg font-semibold mb-6">
               Contacto
-            </h4>
+            </h2>
 
-            <ul className="space-y-4 text-gray-400">
-              <li className="flex gap-3 items-start">
-                <Mail size={18} />
-                santiago.beleno.dev@gmail.com
+            <ul className="space-y-4">
+              <li>
+                <a href={`mailto:${site.email}`} className={`flex gap-3 items-start break-all ${linkClass}`}>
+                  <Mail size={18} className="shrink-0 mt-1" aria-hidden="true" />
+                  {site.email}
+                </a>
               </li>
-
-              <li className="flex gap-3 items-start">
-                <Phone size={18} />
-                +57 3019421567
+              <li>
+                <a href={`tel:+${site.whatsapp.number}`} className={`flex gap-3 items-start ${linkClass}`}>
+                  <Phone size={18} className="shrink-0 mt-1" aria-hidden="true" />
+                  {site.whatsapp.display}
+                </a>
               </li>
-
-            
+              <li>
+                <a
+                  href={buildWhatsappUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-brand-secondary hover:text-brand-light font-medium transition"
+                >
+                  Agenda una asesoría gratuita
+                </a>
+              </li>
             </ul>
-
           </div>
         </div>
 
         {/* Bottom bar */}
-        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-6 text-sm text-gray-500">
-          <p>© 2026 sevar.digital — Todos los derechos reservados.</p>
-
-          {/* <div className="flex gap-6">
-            <a href="#" className="hover:text-purple-400 transition">
-              Privacidad
-            </a>
-            <a href="#" className="hover:text-purple-400 transition">
-              Términos
-            </a>
-            <a href="#" className="hover:text-purple-400 transition">
-              Cookies
-            </a>
-          </div> */}
+        <div className="border-t border-white/10 pt-8 text-sm text-gray-400">
+          <p>© {new Date().getFullYear()} {site.name}. Todos los derechos reservados.</p>
         </div>
       </div>
     </footer>

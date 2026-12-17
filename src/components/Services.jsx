@@ -1,42 +1,13 @@
 import { motion } from "framer-motion";
-import { Globe, Blocks, Server, Palette } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
+import { services } from "../data/services";
 
-const services = [
-  {
-    icon: Globe,
-    title: "Páginas Web Profesionales",
-    description:
-      "Sitios web modernos, optimizados y enfocados en conversión.",
-  },
-  {
-    icon: Blocks,
-    title: "Aplicaciones Web Personalizadas",
-    description:
-      "Soluciones digitales a medida para impulsar la productividad y el rendimiento empresarial.",
-  },
-  {
-    icon: Server,
-    title: "Hosting y Gestión de Infraestructura",
-    description:
-      "Alojamos y administramos tu sitio en servidores seguros.",
-  },
-  {
-    icon: Palette,
-    title: "Diseño UX/UI Estratégico",
-    description:
-      "Experiencias digitales intuitivas, atractivas y centradas en el usuario.",
-  },
-];
-
-export default function Services() {
+export default function Services({ onRequestQuote }) {
   return (
     <section
       id="servicios"
-      className="py-28 px-6 bg-black relative overflow-hidden"
+      className="pt-28 pb-20 px-6 bg-brand-bg relative overflow-hidden"
     >
-      {/* Background glow */}
-      <div className="absolute inset-0 bg-gradient-to-b from-purple-900/5 via-black to-black"></div>
-
       <div className="container mx-auto relative z-10 max-w-7xl">
 
         {/* Header */}
@@ -45,22 +16,23 @@ export default function Services() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="text-center mb-20"
+          className="text-center mb-16 md:mb-20"
         >
-          <h2 className="text-5xl font-bold text-white mb-6">
+          <h2 className="text-4xl md:text-5xl font-bold text-brand-light mb-6">
             Nuestros Servicios
           </h2>
-          <p className="text-xl text-gray-400 max-w-3xl mx-auto">
-            Soluciones digitales diseñadas para escalar tu negocio con
-            tecnología y estrategia.
+          <p className="text-lg md:text-xl text-gray-400 max-w-3xl mx-auto">
+            Soluciones tecnológicas para digitalizar, automatizar y optimizar la
+            operación de tu empresa.
           </p>
         </motion.div>
 
         {/* Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {services.map((service, index) => (
-            <motion.div
-              key={index}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8">
+          {services.map((service) => (
+            <motion.article
+              key={service.id}
+              id={`servicio-${service.id}`}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               whileHover={{ y: -8, scale: 1.02 }}
@@ -69,24 +41,47 @@ export default function Services() {
                 ease: "easeOut"
               }}
               viewport={{ once: true }}
-              style={{ willChange: "transform" }}
-              className="group bg-[#0B0B0F] border border-white/10 rounded-2xl p-10
+              className="group relative overflow-hidden flex flex-col bg-brand-surface border border-white/10 rounded-2xl p-7 md:p-8
               hover:border-purple-500/40 hover:shadow-[0_10px_40px_rgba(139,92,246,0.2)]"
             >
-              <div className="w-16 h-16 rounded-xl flex items-center justify-center mb-6 bg-purple-500/10">
-                <service.icon className="w-8 h-8 text-purple-400" />
+              <div className="w-14 h-14 rounded-xl flex items-center justify-center mb-6 bg-brand-primary/15">
+                <service.icon className="w-7 h-7 text-brand-secondary" aria-hidden="true" />
               </div>
 
-              <h3 className="text-2xl font-bold text-white mb-4">
+              <h3 className="text-2xl font-bold text-brand-light mb-3">
                 {service.title}
               </h3>
 
-              <p className="text-gray-400 leading-relaxed">
+              <p className="text-gray-400 leading-relaxed mb-6">
                 {service.description}
               </p>
 
-              <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-purple-600 via-purple-500 to-purple-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-b-2xl"></div>
-            </motion.div>
+              <ul className="space-y-2.5 mb-6">
+                {service.benefits.map((benefit) => (
+                  <li key={benefit} className="flex gap-3 text-gray-200 text-[0.95rem] leading-snug">
+                    <Check className="w-4 h-4 mt-0.5 shrink-0 text-brand-secondary" aria-hidden="true" />
+                    {benefit}
+                  </li>
+                ))}
+              </ul>
+
+              <p className="text-sm text-gray-400 leading-relaxed border-t border-white/10 pt-5 mb-6">
+                <span className="text-gray-200 font-medium">Aplicaciones: </span>
+                {service.examples}
+              </p>
+
+              <a
+                href="#contacto"
+                onClick={() => onRequestQuote(service.title)}
+                aria-label={`Solicitar cotización de ${service.title}`}
+                className="mt-auto self-start inline-flex items-center gap-2 py-1 text-brand-secondary hover:text-brand-light font-medium transition-colors duration-300"
+              >
+                Solicitar cotización
+                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+              </a>
+
+              <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-brand-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            </motion.article>
           ))}
         </div>
       </div>
