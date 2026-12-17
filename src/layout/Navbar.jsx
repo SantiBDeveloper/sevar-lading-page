@@ -15,6 +15,7 @@ const menuItems = [
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const navRef = useRef(null);
   const toggleRef = useRef(null);
 
   useEffect(() => {
@@ -24,21 +25,29 @@ export default function Navbar() {
       setIsMenuOpen(false);
       toggleRef.current?.focus();
     };
+    const handlePointerDown = (event) => {
+      if (!navRef.current?.contains(event.target)) setIsMenuOpen(false);
+    };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    window.addEventListener("pointerdown", handlePointerDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("pointerdown", handlePointerDown);
+    };
   }, [isMenuOpen]);
 
   return (
     <nav
+      ref={navRef}
       aria-label="Principal"
       className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-brand-bg/70 border-b border-white/10"
     >
-      <div className="container mx-auto px-6 py-4 flex items-center justify-between">
+      <div className="container mx-auto px-6 h-[4.5rem] flex items-center justify-between">
 
         {/* Logo */}
         <a
           href="#inicio"
-          className="flex items-center gap-3 hover:scale-105 transition-all duration-300"
+          className="flex items-center gap-3 min-h-11 hover:scale-105 transition-all duration-300"
         >
           <img src={logo} alt="" width="320" height="280" className="h-8 w-auto" />
           <span className="text-brand-light text-xl font-semibold leading-none whitespace-nowrap">
@@ -72,7 +81,7 @@ export default function Navbar() {
         <button
           ref={toggleRef}
           type="button"
-          className="lg:hidden text-white p-2 -mr-2"
+          className="lg:hidden text-white w-12 h-12 -mr-3 flex items-center justify-center"
           aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
           aria-expanded={isMenuOpen}
           aria-controls="mobile-menu"
@@ -86,14 +95,14 @@ export default function Navbar() {
       <div
         id="mobile-menu"
         hidden={!isMenuOpen}
-        className="lg:hidden bg-brand-bg/95 px-6 pb-6 max-h-[calc(100svh-4.5rem)] overflow-y-auto"
+        className="lg:hidden bg-brand-bg/95 max-h-[calc(100svh-4.5rem)] overflow-y-auto overscroll-contain"
       >
-        <div className="flex flex-col gap-1">
+        <div className="container mx-auto px-6 pb-6 grid grid-cols-1 sm:grid-cols-2 gap-x-8">
           {menuItems.map((item) => (
             <a
               key={item.label}
               href={item.href}
-              className="py-2.5 text-gray-300 hover:text-white transition-colors duration-300"
+              className="flex items-center min-h-12 text-lg border-b border-white/5 text-gray-300 hover:text-white transition-colors duration-300"
               onClick={() => setIsMenuOpen(false)}
             >
               {item.label}
@@ -104,7 +113,7 @@ export default function Navbar() {
             href={buildWhatsappUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 bg-brand-primary hover:bg-purple-700 text-white py-3 rounded-lg text-center"
+            className="mt-5 sm:col-span-2 font-medium bg-brand-primary hover:bg-purple-700 text-white py-3 rounded-lg text-center"
             onClick={() => setIsMenuOpen(false)}
           >
             Hablemos de tu negocio

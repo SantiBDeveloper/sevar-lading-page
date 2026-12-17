@@ -20,7 +20,9 @@ const socialNetworks = [
   { id: "youtube", label: "YouTube", icon: Youtube },
 ];
 
-const linkClass = "text-gray-400 hover:text-brand-secondary transition";
+// Comfortable touch targets on phones and tablets, compact lists on desktop
+const tapClass = "flex items-center min-h-11 py-2 leading-snug lg:min-h-8 lg:py-1";
+const linkClass = `${tapClass} text-gray-400 hover:text-brand-secondary transition`;
 
 export default function Footer() {
   const activeNetworks = socialNetworks.filter(({ id }) => site.social[id]);
@@ -37,14 +39,14 @@ export default function Footer() {
       {/* Top divider */}
       <div className="h-px w-full bg-gradient-to-r from-transparent via-purple-500 to-transparent" />
 
-      <div className="container mx-auto px-6 py-20 relative z-10">
+      <div className="container mx-auto px-6 py-14 md:py-20 relative z-10">
 
         {/* Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 lg:gap-12 mb-12 md:mb-16">
 
           {/* Brand */}
-          <div className="space-y-6">
-            <a href="#inicio" className="inline-flex items-center gap-3">
+          <div className="col-span-2 sm:col-span-1 space-y-4 lg:space-y-6">
+            <a href="#inicio" className="inline-flex items-center gap-3 min-h-11">
               <img src={logo} alt="" width="320" height="280" className="h-9 w-auto" />
               <span className="text-brand-light text-xl font-semibold">
                 {site.name}
@@ -56,7 +58,7 @@ export default function Footer() {
             </p>
 
             {activeNetworks.length > 0 && (
-              <ul className="flex gap-4">
+              <ul className="flex flex-wrap gap-2 -ml-3">
                 {activeNetworks.map((network) => (
                   <li key={network.id}>
                     <a
@@ -64,7 +66,7 @@ export default function Footer() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={network.label}
-                      className={linkClass}
+                      className={`${linkClass} w-11 justify-center`}
                     >
                       <network.icon size={20} aria-hidden="true" />
                     </a>
@@ -76,10 +78,10 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h2 className="text-brand-light text-lg font-semibold mb-6">
+            <h2 className="text-brand-light text-lg font-semibold mb-2 lg:mb-4">
               Servicios
             </h2>
-            <ul className="space-y-3">
+            <ul>
               {services.map(({ id, title }) => (
                 <li key={id}>
                   <a href={`#servicio-${id}`} className={linkClass}>
@@ -92,10 +94,10 @@ export default function Footer() {
 
           {/* Company */}
           <div>
-            <h2 className="text-brand-light text-lg font-semibold mb-6">
+            <h2 className="text-brand-light text-lg font-semibold mb-2 lg:mb-4">
               Empresa
             </h2>
-            <ul className="space-y-3">
+            <ul>
               {companyLinks.map((link) => (
                 <li key={link.label}>
                   <a href={link.href} className={linkClass}>
@@ -107,21 +109,21 @@ export default function Footer() {
           </div>
 
           {/* Contact */}
-          <div>
-            <h2 className="text-brand-light text-lg font-semibold mb-6">
+          <div className="col-span-2 sm:col-span-1">
+            <h2 className="text-brand-light text-lg font-semibold mb-2 lg:mb-4">
               Contacto
             </h2>
 
-            <ul className="space-y-4">
+            <ul>
               <li>
-                <a href={`mailto:${site.email}`} className={`flex gap-3 items-start break-all ${linkClass}`}>
-                  <Mail size={18} className="shrink-0 mt-1" aria-hidden="true" />
+                <a href={`mailto:${site.email}`} className={`${linkClass} gap-3 break-all`}>
+                  <Mail size={18} className="shrink-0" aria-hidden="true" />
                   {site.email}
                 </a>
               </li>
               <li>
-                <a href={`tel:+${site.whatsapp.number}`} className={`flex gap-3 items-start ${linkClass}`}>
-                  <Phone size={18} className="shrink-0 mt-1" aria-hidden="true" />
+                <a href={`tel:+${site.whatsapp.number}`} className={`${linkClass} gap-3`}>
+                  <Phone size={18} className="shrink-0" aria-hidden="true" />
                   {site.whatsapp.display}
                 </a>
               </li>
@@ -130,7 +132,7 @@ export default function Footer() {
                   href={buildWhatsappUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-brand-secondary hover:text-brand-light font-medium transition"
+                  className={`${tapClass} text-brand-secondary hover:text-brand-light font-medium transition`}
                 >
                   Agenda una asesoría gratuita
                 </a>

@@ -55,10 +55,10 @@ export default function Industries() {
             </div>
             <a
               href="#contacto"
-              className="inline-flex items-center justify-center gap-2 shrink-0 bg-brand-primary hover:bg-purple-700 text-white font-medium px-6 py-3 rounded-lg transition-colors duration-300"
+              className="inline-flex items-center justify-center gap-2 shrink-0 whitespace-nowrap bg-brand-primary hover:bg-purple-700 text-white font-medium px-4 sm:px-6 py-3 rounded-lg transition-colors duration-300"
             >
               Cuéntanos sobre tu proyecto
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <ArrowRight className="hidden min-[360px]:block w-4 h-4 shrink-0" aria-hidden="true" />
             </a>
           </li>
         </motion.ul>

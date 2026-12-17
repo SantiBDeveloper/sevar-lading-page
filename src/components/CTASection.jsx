@@ -12,7 +12,7 @@ export default function CTASection({ service, onServiceChange }) {
   return (
     <section
       id="contacto"
-      className="py-24 md:py-32 px-4 relative overflow-hidden bg-gradient-to-r from-purple-900 via-violet-900 to-purple-900"
+      className="py-16 md:py-32 px-4 relative overflow-hidden bg-gradient-to-r from-purple-900 via-violet-900 to-purple-900"
     >
       {/* Animated radial glow */}
       <motion.div
@@ -30,7 +30,7 @@ export default function CTASection({ service, onServiceChange }) {
       <div className="absolute top-0 left-0 w-40 h-40 bg-gradient-to-br from-purple-400/20 to-transparent rounded-br-full" />
       <div className="absolute bottom-0 right-0 w-40 h-40 bg-gradient-to-tl from-purple-400/20 to-transparent rounded-tl-full" />
 
-      <div className="container mx-auto relative z-10 max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+      <div className="container mx-auto relative z-10 max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -52,7 +52,7 @@ export default function CTASection({ service, onServiceChange }) {
             </span>
           </h2>
 
-          <p className="text-lg md:text-xl text-purple-100 mb-10 max-w-xl mx-auto lg:mx-0">
+          <p className="text-lg md:text-xl text-purple-100 mb-8 md:mb-10 max-w-xl mx-auto lg:mx-0">
             Agenda una asesoría gratuita y cuéntanos qué quieres mejorar. Analizaremos
             tu caso y te propondremos un camino.
           </p>
@@ -64,14 +64,14 @@ export default function CTASection({ service, onServiceChange }) {
               rel="noopener noreferrer"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="inline-flex items-center gap-3 bg-white text-purple-900 hover:bg-gray-100 text-lg px-8 py-4 rounded-xl transition-colors duration-300"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-3 whitespace-nowrap bg-white text-purple-900 hover:bg-gray-100 text-lg px-6 sm:px-8 py-4 rounded-xl transition-colors duration-300"
             >
               <MessageCircle size={20} aria-hidden="true" />
               Escribir por WhatsApp
             </motion.a>
             <a
               href={`mailto:${site.email}`}
-              className="inline-flex items-center gap-3 py-2 text-purple-100 hover:text-white transition-colors duration-300 break-all"
+              className="inline-flex items-center gap-3 min-h-11 text-purple-100 hover:text-white transition-colors duration-300 break-all"
             >
               <Mail size={18} className="shrink-0" aria-hidden="true" />
               {site.email}

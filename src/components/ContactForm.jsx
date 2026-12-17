@@ -102,9 +102,9 @@ export default function ContactForm({ service, onServiceChange }) {
       noValidate
       onSubmit={handleSubmit}
       aria-labelledby="contact-form-title"
-      className="rounded-2xl bg-brand-surface border border-white/10 p-6 md:p-8 space-y-5"
+      className="rounded-2xl bg-brand-surface border border-white/10 p-5 sm:p-6 md:p-8 space-y-5"
     >
-      <h3 id="contact-form-title" className="text-2xl font-semibold text-brand-light">
+      <h3 id="contact-form-title" className="text-xl sm:text-2xl font-semibold text-brand-light">
         Cuéntanos sobre tu proyecto
       </h3>
 
@@ -137,7 +137,7 @@ export default function ContactForm({ service, onServiceChange }) {
       <button
         type="submit"
         disabled={sending}
-        className="w-full inline-flex items-center justify-center gap-2 bg-brand-primary hover:bg-purple-700 disabled:opacity-60 text-white font-semibold px-6 py-4 rounded-xl transition-colors duration-300"
+        className="w-full inline-flex items-center justify-center gap-2 bg-brand-primary hover:bg-purple-700 disabled:opacity-60 text-white font-semibold px-4 sm:px-6 py-4 rounded-xl transition-colors duration-300"
       >
         {sending ? "Enviando..." : "Solicitar diagnóstico gratuito"}
         <ArrowRight size={20} aria-hidden="true" />

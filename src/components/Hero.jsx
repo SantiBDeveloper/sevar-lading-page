@@ -116,7 +116,7 @@ export default function Hero() {
   return (
     <section
       id="inicio"
-      className="relative min-h-screen flex items-center overflow-hidden"
+      className="relative min-h-[100svh] flex items-center overflow-hidden"
       style={{ backgroundColor: "#080611" }}
     >
       {/* ── Deep Background Gradient ── */}
@@ -180,9 +180,9 @@ export default function Hero() {
       />
 
       {/* ── Main Content ── */}
-      <div className="relative z-10 w-full min-h-screen flex items-center">
+      <div className="relative z-10 w-full min-h-[100svh] flex items-center">
         <div className="container mx-auto px-6 md:px-12 lg:px-20 xl:px-24">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-0 items-center min-h-screen lg:min-h-0 py-32 lg:py-28">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-0 items-center pt-24 pb-28 sm:py-32 lg:py-28">
 
             {/* ── LEFT: Text column ── */}
             <div className="flex flex-col justify-center lg:pr-8">
@@ -192,7 +192,7 @@ export default function Hero() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.2 }}
-                className="mb-8 inline-flex items-center gap-2"
+                className="mb-5 sm:mb-8 inline-flex items-center gap-2"
               >
                 <div
                   className="flex items-center gap-2.5 px-4 py-1.5 rounded-2xl sm:rounded-full"
@@ -209,7 +209,8 @@ export default function Hero() {
                     className="text-xs lg:text-[11px] xl:text-xs font-medium uppercase tracking-wider lg:tracking-normal xl:tracking-wider lg:whitespace-nowrap"
                     style={{ color: "#C084FC" }}
                   >
-                    Software · Automatización · Inteligencia artificial
+                    Software · Automatización<span className="hidden sm:inline"> · </span>
+                    <span className="block sm:inline">Inteligencia artificial</span>
                   </span>
                 </div>
               </motion.div>
@@ -219,7 +220,7 @@ export default function Hero() {
                 initial={{ opacity: 0, y: 40 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.9, delay: 0.35 }}
-                className="mb-8 space-y-1"
+                className="mb-5 sm:mb-8 sm:space-y-1"
               >
                 <span
                   className="block text-3xl md:text-4xl xl:text-5xl text-brand-light"
@@ -259,8 +260,8 @@ export default function Hero() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.6 }}
-                className="mb-10 max-w-lg"
-                style={{ color: "#BDBDBD", lineHeight: "1.85", fontSize: "1.1rem" }}
+                className="mb-7 sm:mb-10 max-w-lg text-base leading-7 sm:text-[1.1rem] sm:leading-[1.85]"
+                style={{ color: "#BDBDBD" }}
               >
                 Desarrollamos soluciones tecnológicas que transforman empresas, automatizan
                 procesos y convierten los desafíos de tu negocio en oportunidades de
@@ -272,7 +273,7 @@ export default function Hero() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.8 }}
-                className="flex flex-col sm:flex-row sm:flex-wrap gap-4"
+                className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4"
               >
                 {/* Primary Button → #contacto */}
                 <motion.a
@@ -337,11 +338,11 @@ export default function Hero() {
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.9, delay: 1.05 }}
-                className="mt-8 flex items-center gap-3"
+                className="mt-6 sm:mt-8 flex items-center justify-center sm:justify-start gap-3"
               >
                 {/* Left accent */}
                 <div
-                  className="shrink-0 w-5 h-px"
+                  className="hidden sm:block shrink-0 w-5 h-px"
                   style={{
                     background: "linear-gradient(to right, transparent, rgba(167,139,250,0.5))",
                   }}
@@ -360,8 +361,8 @@ export default function Hero() {
                 <p
                   style={{
                     color: "#9CA3AF",
-                    fontSize: "0.78rem",
-                    letterSpacing: "0.05em",
+                    fontSize: "0.8125rem",
+                    letterSpacing: "0.02em",
                     fontWeight: 400,
                     lineHeight: "1.4",
                   }}
@@ -374,7 +375,7 @@ export default function Hero() {
 
                 {/* Right accent */}
                 <div
-                  className="shrink-0 w-5 h-px"
+                  className="hidden sm:block shrink-0 w-5 h-px"
                   style={{
                     background: "linear-gradient(to left, transparent, rgba(167,139,250,0.2))",
                   }}
