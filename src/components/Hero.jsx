@@ -1,12 +1,51 @@
 import { useEffect, useRef } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion, useTime, useTransform } from "framer-motion";
 import { ArrowRight, ChevronRight, TrendingUp } from "lucide-react";
+import logo from "../assets/brand/logo-symbol.webp";
 
+const ORBIT_DURATION = 90000;
+
+// Starting angle of each capability on the outer orbit, in degrees
 const capabilities = [
-  { label: "Software", value: "A tu medida", top: "12%", left: "5%", delay: 0 },
-  { label: "Inteligencia artificial", value: "Agentes y asistentes", top: "70%", right: "5%", delay: 0.5 },
-  { label: "Automatización", value: "Procesos conectados", top: "30%", right: "-4%", delay: 1 },
+  { label: "Software", value: "A tu medida", angle: -90 },
+  { label: "Automatización", value: "Procesos conectados", angle: 30 },
+  { label: "Inteligencia artificial", value: "Agentes y asistentes", angle: 150 },
 ];
+
+// The wrapper matches the orbit size, so moving it by half its size places the
+// card on the ring. The card is translated, never rotated, to keep text crisp.
+function OrbitCard({ label, value, angle }) {
+  const reduceMotion = useReducedMotion();
+  const time = useTime();
+  const radians = useTransform(time, (ms) => {
+    const turn = reduceMotion ? 0 : (ms % ORBIT_DURATION) / ORBIT_DURATION;
+    return ((angle + turn * 360) * Math.PI) / 180;
+  });
+  const x = useTransform(radians, (value) => `${Math.cos(value) * 50}%`);
+  const y = useTransform(radians, (value) => `${Math.sin(value) * 50}%`);
+
+  return (
+    <motion.div
+      className="absolute inset-0 z-20 flex items-center justify-center pointer-events-none"
+      style={{ x, y }}
+    >
+      <motion.div
+        className="px-3.5 py-2.5 rounded-xl whitespace-nowrap"
+        style={{
+          background: "rgba(15,11,26,0.94)",
+          border: "1px solid rgba(139,92,246,0.35)",
+          boxShadow: "0 4px 20px rgba(0,0,0,0.4)",
+        }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.6, delay: 1 }}
+      >
+        <p className="text-xs text-zinc-400 mb-0.5">{label}</p>
+        <p className="text-sm font-semibold text-brand-secondary">{value}</p>
+      </motion.div>
+    </motion.div>
+  );
+}
 
 // Particle canvas hook
 function useParticleCanvas(canvasRef) {
@@ -181,7 +220,7 @@ export default function Hero() {
 
       {/* ── Main Content ── */}
       <div className="relative z-10 w-full min-h-[100svh] flex items-center">
-        <div className="container mx-auto px-6 md:px-12 lg:px-20 xl:px-24">
+        <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-0 items-center pt-24 pb-28 sm:py-32 lg:py-28">
 
             {/* ── LEFT: Text column ── */}
@@ -220,39 +259,23 @@ export default function Hero() {
                 initial={{ opacity: 0, y: 40 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.9, delay: 0.35 }}
-                className="mb-5 sm:mb-8 sm:space-y-1"
+                className="mb-5 sm:mb-8 font-bold text-brand-light tracking-tight leading-[1.12] text-[clamp(2.5rem,12.5vw,3.25rem)] sm:text-6xl lg:text-5xl xl:text-6xl"
               >
+                Tecnología <br className="sm:hidden" />
+                que <br className="hidden sm:block" />
                 <span
-                  className="block text-3xl md:text-4xl xl:text-5xl text-brand-light"
-                  style={{ fontWeight: 200, letterSpacing: "0.04em", opacity: 0.85, lineHeight: "1.5" }}
+                  className="inline-block pb-[0.12em] -mb-[0.12em]"
+                  style={{
+                    background: "linear-gradient(125deg, #C084FC 0%, #A855F7 45%, #7C3AED 100%)",
+                    WebkitBackgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                    backgroundClip: "text",
+                  }}
                 >
-                  Tecnología que{" "}
-                </span>
-
-                <span
-                  className="block text-6xl md:text-7xl xl:text-8xl"
-                  style={{ fontWeight: 800, letterSpacing: "-0.02em", lineHeight: "1.15" }}
-                >
-                  <span
-                    style={{
-                      background: "linear-gradient(125deg, #C084FC 0%, #A855F7 45%, #7C3AED 100%)",
-                      WebkitBackgroundClip: "text",
-                      WebkitTextFillColor: "transparent",
-                      backgroundClip: "text",
-                      filter: "drop-shadow(0 0 28px rgba(168,85,247,0.35))",
-                      display: "inline-block",
-                    }}
-                  >
-                    impulsa
-                  </span>{" "}
-                </span>
-
-                <span
-                  className="block text-4xl lg:text-5xl xl:text-6xl text-brand-light"
-                  style={{ fontWeight: 700, lineHeight: "1.35" }}
-                >
-                  tu negocio.
-                </span>
+                  impulsa
+                </span>{" "}
+                <br className="sm:hidden" />
+                tu negocio.
               </motion.h1>
 
               {/* Subtitle */}
@@ -386,13 +409,14 @@ export default function Hero() {
 
             {/* ── RIGHT: Abstract Visual ── */}
             <div className="hidden lg:flex items-center justify-center relative h-full">
+              <div className="relative flex items-center justify-center w-[330px] h-[330px] xl:w-[430px] xl:h-[430px]">
 
               {/* Outer glow orb */}
               <motion.div
                 className="absolute"
                 style={{
-                  width: "520px",
-                  height: "520px",
+                  width: "124%",
+                  height: "124%",
                   background:
                     "radial-gradient(circle, rgba(124,58,237,0.14) 0%, rgba(168,85,247,0.06) 50%, transparent 72%)",
                   borderRadius: "50%",
@@ -404,37 +428,24 @@ export default function Hero() {
                 }}
               />
 
-              {/* Rotating ring 1 */}
-              <motion.div
+              {/* Outer orbit, where the capability cards travel */}
+              <div
                 className="absolute"
                 style={{
-                  width: "420px",
-                  height: "420px",
+                  width: "100%",
+                  height: "100%",
                   borderRadius: "50%",
                   border: "1px solid rgba(139,92,246,0.20)",
                   boxShadow: "0 0 40px rgba(139,92,246,0.08) inset",
                 }}
-                animate={{ rotate: 360 }}
-                transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-              >
-                <div
-                  className="absolute rounded-full"
-                  style={{
-                    width: "8px", height: "8px",
-                    background: "#A78BFA",
-                    top: "-4px", left: "50%",
-                    transform: "translateX(-50%)",
-                    boxShadow: "0 0 12px rgba(167,139,250,0.8)",
-                  }}
-                />
-              </motion.div>
+              />
 
               {/* Rotating ring 2 */}
               <motion.div
                 className="absolute"
                 style={{
-                  width: "310px",
-                  height: "310px",
+                  width: "74%",
+                  height: "74%",
                   borderRadius: "50%",
                   border: "1px solid rgba(168,85,247,0.25)",
                   boxShadow: "0 0 30px rgba(168,85,247,0.06) inset",
@@ -458,8 +469,8 @@ export default function Hero() {
               <motion.div
                 className="absolute"
                 style={{
-                  width: "210px",
-                  height: "210px",
+                  width: "50%",
+                  height: "50%",
                   borderRadius: "50%",
                   border: "1px dashed rgba(139,92,246,0.18)",
                 }}
@@ -482,89 +493,34 @@ export default function Hero() {
                 <motion.div
                   className="absolute rounded-full"
                   style={{
-                    width: "100px",
-                    height: "100px",
+                    width: "136px",
+                    height: "136px",
                     background:
                       "radial-gradient(circle, rgba(124,58,237,0.35) 0%, rgba(168,85,247,0.15) 60%, transparent 80%)",
                   }}
                   animate={{ scale: [1, 1.3, 1], opacity: [0.6, 1, 0.6] }}
                   transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
                 />
-                <motion.div
+                <div
                   className="relative rounded-full flex items-center justify-center"
                   style={{
-                    width: "72px",
-                    height: "72px",
-                    background: "linear-gradient(135deg, rgba(124,58,237,0.5) 0%, rgba(168,85,247,0.3) 100%)",
+                    width: "104px",
+                    height: "104px",
+                    background: "#0F0B1A",
                     border: "1px solid rgba(167,139,250,0.5)",
                     boxShadow:
                       "0 0 30px rgba(124,58,237,0.4), 0 0 80px rgba(168,85,247,0.15), inset 0 0 20px rgba(124,58,237,0.2)",
                   }}
-                  animate={{ rotate: [0, 360] }}
-                  transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
                 >
-                  <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-                    <polygon
-                      points="16,2 28,9 28,23 16,30 4,23 4,9"
-                      stroke="rgba(192,132,252,0.9)"
-                      strokeWidth="1.5"
-                      fill="rgba(124,58,237,0.2)"
-                    />
-                    <polygon
-                      points="16,7 23,11 23,21 16,25 9,21 9,11"
-                      stroke="rgba(167,139,250,0.5)"
-                      strokeWidth="1"
-                      fill="none"
-                    />
-                    <circle cx="16" cy="16" r="3" fill="rgba(192,132,252,0.9)" />
-                  </svg>
-                </motion.div>
+                  <img src={logo} alt="" width="320" height="280" className="w-14 h-auto" />
+                </div>
               </div>
 
-              {/* Floating tech cards */}
-              {capabilities.map((card) => (
-                <motion.div
-                  key={card.label}
-                  className="absolute px-4 py-2.5 rounded-xl"
-                  style={{
-                    top: card.top,
-                    left: card.left,
-                    right: card.right,
-                    background: "rgba(15,11,26,0.85)",
-                    border: "1px solid rgba(139,92,246,0.25)",
-                    backdropFilter: "blur(12px)",
-                    boxShadow: "0 4px 20px rgba(0,0,0,0.4), 0 0 20px rgba(124,58,237,0.08)",
-                  }}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: [0, -8, 0] }}
-                  transition={{
-                    opacity: { duration: 0.6, delay: card.delay + 1 },
-                    y: { 
-                      duration: 3.5, 
-                      repeat: Infinity, 
-                      repeatType: "mirror",
-                      ease: "easeInOut",
-                      delay: card.delay 
-                    },
-                  }}
-                >
-                  <p style={{ color: "#A1A1AA", fontSize: "0.7rem", marginBottom: "2px", letterSpacing: "0.08em" }}>
-                    {card.label}
-                  </p>
-                  <p
-                    style={{
-                      fontSize: "1.1rem",
-                      fontWeight: 700,
-                      background: "linear-gradient(90deg, #C084FC, #A78BFA)",
-                      WebkitBackgroundClip: "text",
-                      WebkitTextFillColor: "transparent",
-                      backgroundClip: "text",
-                    }}
-                  >
-                    {card.value}
-                  </p>
-                </motion.div>
+              {/* Capabilities orbiting the brand */}
+              {capabilities.map((capability) => (
+                <OrbitCard key={capability.label} {...capability} />
               ))}
+              </div>
 
               {/* Subtle tech grid */}
               <svg
