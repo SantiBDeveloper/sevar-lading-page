@@ -3,6 +3,7 @@ import { AppWindow, Bot, Globe, Rocket, Server, Workflow } from "lucide-react";
 export const services = [
   {
     id: "landing-pages",
+    path: "/landing-pages",
     icon: Rocket,
     title: "Landing pages",
     description:
@@ -16,6 +17,7 @@ export const services = [
   },
   {
     id: "desarrollo-web",
+    path: "/desarrollo-web",
     icon: Globe,
     title: "Desarrollo web empresarial",
     description:
@@ -29,6 +31,7 @@ export const services = [
   },
   {
     id: "automatizacion-empresarial",
+    path: "/automatizacion-empresarial",
     icon: Workflow,
     title: "Automatización empresarial",
     description:
@@ -42,6 +45,7 @@ export const services = [
   },
   {
     id: "automatizacion-ia",
+    path: "/automatizacion-con-ia",
     icon: Bot,
     title: "Automatización con inteligencia artificial",
     description:
@@ -55,6 +59,7 @@ export const services = [
   },
   {
     id: "software-personalizado",
+    path: "/software-personalizado",
     icon: AppWindow,
     title: "Software personalizado",
     description:
@@ -68,6 +73,7 @@ export const services = [
   },
   {
     id: "hosting-mantenimiento",
+    path: "/hosting-y-mantenimiento",
     icon: Server,
     title: "Hosting y mantenimiento",
     description:

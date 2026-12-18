@@ -18,6 +18,52 @@
   }
 }
 
+/* Prerendered entrance states must not hide content when JavaScript is missing */
+html:not(.js) #root [style*="opacity:0"] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Portfolio ring. Sized in CSS so the prerendered page needs no measuring. */
+.project-ring {
+  --ring-card: 420px;
+  --ring-radius: 380px;
+  perspective: 1000px;
+}
+
+@media (max-width: 767px), (max-height: 499px) {
+  .project-ring {
+    /* Perspective enlarges the front card, so leave room for it */
+    --ring-card: min(260px, calc((100vw - 48px) / 1.32));
+    --ring-radius: calc(var(--ring-card) * 0.654);
+    perspective: 700px;
+  }
+}
+
+/* Service diagrams */
+.visual-pulse {
+  animation: visual-pulse 2.8s ease-in-out infinite;
+}
+
+.visual-travel {
+  animation: visual-travel 5s ease-in-out infinite;
+}
+
+@keyframes visual-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes visual-travel {
+  from {
+    top: 0;
+  }
+  to {
+    top: 100%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

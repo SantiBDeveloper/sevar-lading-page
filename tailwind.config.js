@@ -1,3 +1,5 @@
+import plugin from 'tailwindcss/plugin'
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -17,5 +19,8 @@ export default {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // Phones in any orientation
+    plugin(({ addVariant }) => addVariant('compact', '@media (max-width: 767px), (max-height: 499px)')),
+  ],
 }

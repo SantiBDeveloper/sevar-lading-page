@@ -72,15 +72,24 @@ export default function Services({ onRequestQuote }) {
                 {service.examples}
               </p>
 
-              <a
-                href="#contacto"
-                onClick={() => onRequestQuote(service.title)}
-                aria-label={`Solicitar cotización de ${service.title}`}
-                className="mt-auto -mb-2 self-start inline-flex items-center gap-2 min-h-11 text-brand-secondary hover:text-brand-light font-medium transition-colors duration-300"
-              >
-                Solicitar cotización
-                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-              </a>
+              <div className="mt-auto -mb-2 flex flex-wrap items-center gap-x-6">
+                <a
+                  href={service.path}
+                  aria-label={`Conocer más sobre ${service.title}`}
+                  className="inline-flex items-center min-h-11 text-gray-200 hover:text-brand-light font-medium underline decoration-white/30 underline-offset-4 hover:decoration-brand-secondary transition-colors duration-300"
+                >
+                  Conocer más
+                </a>
+                <a
+                  href="#contacto"
+                  onClick={() => onRequestQuote(service.title)}
+                  aria-label={`Solicitar cotización de ${service.title}`}
+                  className="inline-flex items-center gap-2 min-h-11 text-brand-secondary hover:text-brand-light font-medium transition-colors duration-300"
+                >
+                  Solicitar cotización
+                  <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+                </a>
+              </div>
 
               <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-brand-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </motion.article>

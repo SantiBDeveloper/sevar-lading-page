@@ -1,6 +1,6 @@
 # Sevar Digital website
 
-Corporate landing page built with React, Vite, Tailwind CSS and framer-motion.
+Corporate site built with React, Vite, Tailwind CSS and framer-motion.
 
 ## Commands
 
@@ -8,7 +8,7 @@ Corporate landing page built with React, Vite, Tailwind CSS and framer-motion.
 |---|---|
 | `npm run dev` | Local development server |
 | `npm run lint` | ESLint |
-| `npm run build` | Production build in `dist/` |
+| `npm run build` | Production build in `dist/`, with static HTML for every page |
 | `npm run preview` | Serve the production build |
 
 ## Where to change things
@@ -18,10 +18,20 @@ Corporate landing page built with React, Vite, Tailwind CSS and framer-motion.
 | Email, WhatsApp, social networks | `src/config/site.js` |
 | Services, industries, process, about | `src/data/` |
 | Portfolio and planned demos | `src/data/projects.js` |
-| Page metadata | `index.html` |
+| Service pages (text, questions, page metadata) | `src/data/service-pages/` |
+| Home metadata and structured data | `src/seo.js` |
 | Brand reference | `docs/brand/BRAND.md` |
 
 Do not add prices, client names or metrics without confirmation from the business.
+
+## Pages
+
+Every page is rendered to static HTML at build time by `scripts/prerender.js`, which
+also writes the sitemap. To add a service page, add its `path` to
+`src/data/services.js` and its content to `src/data/service-pages/`.
+
+Components must render the same on the server and in the browser: no `window` or
+random values while rendering.
 
 ## Contact form
 

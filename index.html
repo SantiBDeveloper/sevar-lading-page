@@ -3,11 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sevar Digital | Software, Automatización e Inteligencia Artificial</title>
-    <meta name="description" content="Impulsa tu empresa con Sevar Digital. Desarrollo web, software personalizado, automatización empresarial, inteligencia artificial y soluciones cloud." />
+    <!--page-head-->
     <meta name="author" content="Sevar Digital" />
     <meta name="theme-color" content="#080611" />
-    <link rel="canonical" href="https://sevardigital.com/" />
 
     <link rel="icon" href="/sevar-favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" type="image/png" href="/icons/sevar-icon-192.png" sizes="192x192" />
@@ -17,31 +15,22 @@
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_CO" />
     <meta property="og:site_name" content="Sevar Digital" />
-    <meta property="og:url" content="https://sevardigital.com/" />
-    <meta property="og:title" content="Sevar Digital | Software, Automatización e Inteligencia Artificial" />
-    <meta property="og:description" content="Impulsa tu empresa con Sevar Digital. Desarrollo web, software personalizado, automatización empresarial, inteligencia artificial y soluciones cloud." />
     <meta property="og:image" content="https://sevardigital.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Sevar Digital. Tecnología que impulsa tu negocio." />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Sevar Digital",
-        "url": "https://sevardigital.com/",
-        "logo": "https://sevardigital.com/icons/sevar-icon-512.png",
-        "slogan": "Tecnología que impulsa tu negocio.",
-        "description": "Empresa tecnológica colombiana de desarrollo de software, automatización e inteligencia artificial para empresas.",
-        "areaServed": "CO"
-      }
+    <!-- Entrance animations start hidden. If the app never loads, show everything. -->
+    <script>
+      document.documentElement.classList.add("js");
+      setTimeout(function () {
+        if (!window.__appReady) document.documentElement.classList.remove("js");
+      }, 5000);
     </script>
   </head>
   <body>
-    <div id="root"></div>
-    <noscript>Sevar Digital. Tecnología que impulsa tu negocio. Activa JavaScript para ver el sitio.</noscript>
+    <div id="root"><!--page-app--></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

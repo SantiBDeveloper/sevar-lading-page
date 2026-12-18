@@ -3,6 +3,7 @@ import { Menu, X } from "lucide-react";
 import logo from "../assets/brand/logo-symbol.webp";
 import { buildWhatsappUrl, site } from "../config/site";
 
+// Sections that live on the home page, except the contact form that every page has
 const menuItems = [
   { label: "Inicio", href: "#inicio" },
   { label: "Servicios", href: "#servicios" },
@@ -13,7 +14,10 @@ const menuItems = [
   { label: "Contacto", href: "#contacto" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ isHome = true }) {
+  const homeBase = isHome ? "" : "/";
+  const sectionHref = (href) => (href === "#contacto" ? href : `${homeBase}${href}`);
+
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const navRef = useRef(null);
   const toggleRef = useRef(null);
@@ -46,7 +50,7 @@ export default function Navbar() {
 
         {/* Logo */}
         <a
-          href="#inicio"
+          href={isHome ? "#inicio" : "/"}
           className="flex items-center gap-3 min-h-11 hover:scale-105 transition-all duration-300"
         >
           <img src={logo} alt="" width="320" height="280" className="h-8 w-auto" />
@@ -60,7 +64,7 @@ export default function Navbar() {
           {menuItems.map((item) => (
             <a
               key={item.label}
-              href={item.href}
+              href={item.href === "#inicio" && !isHome ? "/" : sectionHref(item.href)}
               className="text-gray-300 hover:text-white transition-colors duration-300 text-sm font-medium"
             >
               {item.label}
@@ -101,7 +105,7 @@ export default function Navbar() {
           {menuItems.map((item) => (
             <a
               key={item.label}
-              href={item.href}
+              href={item.href === "#inicio" && !isHome ? "/" : sectionHref(item.href)}
               className="flex items-center min-h-12 text-lg border-b border-white/5 text-gray-300 hover:text-white transition-colors duration-300"
               onClick={() => setIsMenuOpen(false)}
             >

@@ -1,11 +1,12 @@
 import { motion } from "framer-motion";
 import { processSteps } from "../data/process";
 
-// Generated once per page load so renders stay pure
-const particles = Array.from({ length: 20 }, () => ({
-  left: `${Math.random() * 100}%`,
-  top: `${Math.random() * 100}%`,
-  duration: 3 + Math.random() * 3,
+// Scattered but fixed, so the prerendered HTML and the browser agree
+const spread = (index, factor) => (index * factor) % 1;
+const particles = Array.from({ length: 20 }, (_, index) => ({
+  left: `${(spread(index + 1, 0.7549) * 100).toFixed(2)}%`,
+  top: `${(spread(index + 1, 0.5698) * 100).toFixed(2)}%`,
+  duration: 3 + spread(index + 1, 0.471) * 3,
 }));
 
 export default function Process() {

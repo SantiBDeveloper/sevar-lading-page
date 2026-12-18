@@ -6,7 +6,7 @@ import { buildWhatsappUrl, site } from "../config/site";
 const glowStart = "radial-gradient(circle at 20% 20%, rgba(139,92,246,0.3) 0%, transparent 50%)";
 const glowEnd = "radial-gradient(circle at 80% 80%, rgba(139,92,246,0.3) 0%, transparent 50%)";
 
-export default function CTASection({ service, onServiceChange }) {
+export default function CTASection({ service, onServiceChange, whatsappMessage }) {
   const reduceMotion = useReducedMotion();
 
   return (
@@ -59,7 +59,7 @@ export default function CTASection({ service, onServiceChange }) {
 
           <div className="flex flex-col items-center lg:items-start gap-4">
             <motion.a
-              href={buildWhatsappUrl()}
+              href={buildWhatsappUrl(whatsappMessage)}
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.05 }}

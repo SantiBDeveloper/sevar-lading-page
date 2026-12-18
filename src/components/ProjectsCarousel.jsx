@@ -1,33 +1,16 @@
-import { useState, useEffect, useRef } from "react";
+import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { publishedProjects as projects } from "../data/projects";
 
 const SWIPE_THRESHOLD = 40;
 
-function getLayout() {
-  const { innerWidth: width, innerHeight: height } = window;
-  const isCompact = width < 768 || height < 500;
-  if (!isCompact) return { isCompact, cardWidth: 420, radius: 380, perspective: 1000 };
-  // Perspective enlarges the front card, so leave room for it on narrow screens
-  const cardWidth = Math.min(260, Math.round((width - 48) / 1.32));
-  return { isCompact, cardWidth, radius: Math.round(cardWidth * 0.654), perspective: 700 };
-}
-
 export default function ProjectsCarousel() {
   // Unbounded step counter so the ring always turns in the clicked direction
   const [step, setStep] = useState(0);
-  const [layout, setLayout] = useState(getLayout);
   const touchStart = useRef(null);
-
-  useEffect(() => {
-    const handleResize = () => setLayout(getLayout());
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
 
   const total = projects.length;
   const angle = 360 / total;
-  const { isCompact, cardWidth, radius, perspective } = layout;
   const activeIndex = ((step % total) + total) % total;
   const active = projects[activeIndex];
 
@@ -51,7 +34,7 @@ export default function ProjectsCarousel() {
       type="button"
       aria-label={label}
       onClick={() => setStep((prev) => prev + direction)}
-      className={`${position} shrink-0 w-12 h-12 bg-brand-bg/80 border border-purple-500/40 hover:border-brand-secondary rounded-full flex items-center justify-center transition-colors duration-300`}
+      className={`${position} shrink-0 w-12 h-12 bg-brand-bg/80 border border-purple-500/40 hover:border-brand-secondary rounded-full items-center justify-center transition-colors duration-300`}
     >
       <Icon className="text-brand-secondary w-6 h-6" aria-hidden="true" />
     </button>
@@ -73,7 +56,7 @@ export default function ProjectsCarousel() {
             Destacados
           </span>
         </h2>
-        <p className={`text-lg md:text-xl text-gray-400 text-center max-w-2xl mx-auto ${isCompact ? "mb-14" : "mb-[120px]"}`}>
+        <p className="text-lg md:text-xl text-gray-400 text-center max-w-2xl mx-auto mb-[120px] compact:mb-14">
           Una muestra de las interfaces y productos digitales que diseñamos.
         </p>
 
@@ -83,15 +66,13 @@ export default function ProjectsCarousel() {
           aria-label="Proyectos destacados"
         >
           <div
-            className="relative flex items-center justify-center touch-pan-y"
-            style={{ perspective: `${perspective}px` }}
+            className="project-ring relative flex items-center justify-center touch-pan-y"
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
           >
             <div
-              className="relative aspect-[16/9]"
+              className="relative aspect-[16/9] w-[var(--ring-card)]"
               style={{
-                width: cardWidth,
                 transformStyle: "preserve-3d",
                 transform: `rotateY(${-step * angle}deg)`,
                 transition: "transform 0.9s cubic-bezier(.22,.61,.36,1)",
@@ -103,7 +84,7 @@ export default function ProjectsCarousel() {
                   aria-hidden={index !== activeIndex}
                   className="absolute w-full h-full rounded-3xl overflow-hidden"
                   style={{
-                    transform: `rotateY(${angle * index}deg) translateZ(${radius}px)`,
+                    transform: `rotateY(${angle * index}deg) translateZ(var(--ring-radius))`,
                   }}
                 >
                   <div className="absolute inset-0 rounded-3xl p-[1px] bg-gradient-to-br from-purple-500/60 via-violet-400/40 to-purple-600/60">
@@ -121,15 +102,15 @@ export default function ProjectsCarousel() {
               ))}
             </div>
 
-            {!isCompact && renderArrow(-1, "Proyecto anterior", ChevronLeft, "absolute left-0")}
-            {!isCompact && renderArrow(1, "Proyecto siguiente", ChevronRight, "absolute right-0")}
+            {renderArrow(-1, "Proyecto anterior", ChevronLeft, "flex compact:hidden absolute left-0")}
+            {renderArrow(1, "Proyecto siguiente", ChevronRight, "flex compact:hidden absolute right-0")}
           </div>
 
           {/* Caption of the front project */}
           <div
-            className={`flex items-center justify-center gap-3 px-2 ${isCompact ? "mt-12 min-h-[5.5rem] max-w-md mx-auto" : "mt-24"}`}
+            className="flex items-center justify-center gap-3 px-2 mt-24 compact:mt-12 compact:min-h-[5.5rem] compact:max-w-md compact:mx-auto"
           >
-            {isCompact && renderArrow(-1, "Proyecto anterior", ChevronLeft, "")}
+            {renderArrow(-1, "Proyecto anterior", ChevronLeft, "hidden compact:flex")}
             <div aria-live="polite" className="flex-1 text-center">
               <p className="text-sm text-brand-secondary mb-2">{active.category}</p>
               <h3 className="text-lg md:text-2xl font-semibold text-brand-light">
@@ -146,7 +127,7 @@ export default function ProjectsCarousel() {
                 </a>
               )}
             </div>
-            {isCompact && renderArrow(1, "Proyecto siguiente", ChevronRight, "")}
+            {renderArrow(1, "Proyecto siguiente", ChevronRight, "hidden compact:flex")}
           </div>
         </div>
       </div>

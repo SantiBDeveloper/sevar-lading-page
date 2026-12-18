@@ -24,7 +24,8 @@ const socialNetworks = [
 const tapClass = "flex items-center min-h-11 py-2 leading-snug lg:min-h-8 lg:py-1";
 const linkClass = `${tapClass} text-gray-400 hover:text-brand-secondary transition`;
 
-export default function Footer() {
+export default function Footer({ isHome = true }) {
+  const sectionHref = (href) => (isHome || href === "#contacto" ? href : `/${href}`);
   const activeNetworks = socialNetworks.filter(({ id }) => site.social[id]);
 
   return (
@@ -46,7 +47,7 @@ export default function Footer() {
 
           {/* Brand */}
           <div className="col-span-2 sm:col-span-1 space-y-4 lg:space-y-6">
-            <a href="#inicio" className="inline-flex items-center gap-3 min-h-11">
+            <a href={isHome ? "#inicio" : "/"} className="inline-flex items-center gap-3 min-h-11">
               <img src={logo} alt="" width="320" height="280" className="h-9 w-auto" />
               <span className="text-brand-light text-xl font-semibold">
                 {site.name}
@@ -82,9 +83,9 @@ export default function Footer() {
               Servicios
             </h2>
             <ul>
-              {services.map(({ id, title }) => (
+              {services.map(({ id, path, title }) => (
                 <li key={id}>
-                  <a href={`#servicio-${id}`} className={linkClass}>
+                  <a href={path} className={linkClass}>
                     {title}
                   </a>
                 </li>
@@ -100,7 +101,7 @@ export default function Footer() {
             <ul>
               {companyLinks.map((link) => (
                 <li key={link.label}>
-                  <a href={link.href} className={linkClass}>
+                  <a href={sectionHref(link.href)} className={linkClass}>
                     {link.label}
                   </a>
                 </li>
@@ -143,7 +144,8 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="border-t border-white/10 pt-8 text-sm text-gray-400">
-          <p>© {new Date().getFullYear()} {site.name}. Todos los derechos reservados.</p>
+          {/* The year may change between the build and the visit */}
+          <p suppressHydrationWarning>© {new Date().getFullYear()} {site.name}. Todos los derechos reservados.</p>
         </div>
       </div>
     </footer>
